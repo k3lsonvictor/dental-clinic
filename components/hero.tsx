@@ -1,14 +1,16 @@
-import Image from "next/image";
-import { ArrowRight, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { FadeUp, MotionDiv } from "@/components/motion";
+import { HeroMasonry } from "@/components/hero-masonry";
+import { FadeUp, MotionDiv, Parallax, SplitReveal } from "@/components/motion";
 
 export function Hero() {
   return (
     <section
-      className="relative overflow-hidden bg-[linear-gradient(180deg,#F6F3EF_0%,#FFFFFF_100%)] pt-0"
+      className="premium-bg relative overflow-hidden bg-[linear-gradient(180deg,#F6F3EF_0%,#FFFFFF_100%)] pt-28"
       id="inicio"
     >
+      <div className="organic-lines absolute inset-x-0 top-20 h-96 opacity-45" />
+
       <div className="section-shell grid min-h-125 items-center gap-12 lg:grid-cols-[0.85fr_1.15fr]">
         <div className="relative z-10 max-w-2xl pt-28">
           <FadeUp>
@@ -16,12 +18,12 @@ export function Hero() {
               Saúde • Estética • Confiança
             </p>
           </FadeUp>
-          <FadeUp delay={0.08}>
-            <h1 className="font-display max-w-180 text-5xl font-light leading-[1.08] text-foreground md:text-4xl lg:text-5xl">
-              Cuidando do seu sorriso com{" "}
-              <span className="text-primary">excelência e propósito.</span>
-            </h1>
-          </FadeUp>
+          <h1 className="font-display max-w-180 text-5xl font-light leading-[1.08] text-foreground md:text-4xl lg:text-5xl">
+            <SplitReveal delay={0.08}>Cuidando do seu sorriso com</SplitReveal>{" "}
+            <SplitReveal className="text-primary" delay={0.28}>
+              excelência e propósito.
+            </SplitReveal>
+          </h1>
           <FadeUp delay={0.16}>
             <p className="mt-7 max-w-xl text-base leading-7 text-secondary md:text-lg">
               Unimos tecnologia de ponta, atendimento humanizado e um olhar
@@ -29,58 +31,42 @@ export function Hero() {
             </p>
           </FadeUp>
           <FadeUp className="mt-9 flex flex-col gap-3 sm:flex-row" delay={0.24}>
-            <Button asChild size="lg" variant="schedule">
-              <a href="#contato">Agendar Consulta</a>
-            </Button>
-            <Button asChild size="lg" variant="outline">
-              <a href="#tratamentos">
-                Conhecer Tratamentos <ArrowRight aria-hidden="true" size={18} />
-              </a>
-            </Button>
+            <MotionDiv whileHover={{ y: -2, scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+              <Button asChild size="lg" variant="schedule">
+                <a href="#contato">Agendar Consulta</a>
+              </Button>
+            </MotionDiv>
+            <MotionDiv whileHover={{ y: -2, scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+              <Button asChild size="lg" variant="outline">
+                <a href="#tratamentos">
+                  Conhecer Tratamentos <ArrowRight aria-hidden="true" size={18} />
+                </a>
+              </Button>
+            </MotionDiv>
           </FadeUp>
         </div>
 
         <div className="relative min-h-75 lg:min-h-100">
           {/* <MotionDiv
-            animate={{
-              y: [0, -3, 0],
-              rotate: [0, 0.5, 0],
-            }}
-            transition={{
-              duration: 10,
-              repeat: Infinity,
-              ease: [0.4, 0, 0.2, 1],
-            }}
-            className="absolute left-0 top-10 z-10 hidden rounded-full border border-border bg-white/90 px-4 py-3 text-sm font-semibold shadow-[0_18px_55px_rgba(29,29,29,0.08)] backdrop-blur md:flex"
+            animate={{ y: [0, -5, 0] }}
+            transition={{ duration: 8, repeat: Infinity, ease: [0.4, 0, 0.2, 1] }}
+            className="absolute bottom-24 left-5 z-20 hidden max-w-48 rounded-lg border border-white/80 bg-white/90 p-4 shadow-[0_24px_70px_rgba(29,29,29,0.11)] backdrop-blur md:block"
           >
-            <ShieldCheck className="mr-2 text-primary" size={18} />
-            Planejamento seguro
-          </MotionDiv>
-
-          <MotionDiv
-            animate={{
-              y: [0, -3, 0],
-              rotate: [0, 0.5, 0],
-            }}
-            transition={{
-              duration: 10,
-              repeat: Infinity,
-              ease: [0.4, 0, 0.2, 1],
-            }}
-            className="absolute bottom-14 right-2 z-10 hidden rounded-full border border-border bg-white/90 px-4 py-3 text-sm font-semibold shadow-[0_18px_55px_rgba(29,29,29,0.08)] backdrop-blur md:flex"
-          >
-            <Sparkles className="mr-2 text-primary" size={18} />
-            Estética natural
+            <p className="font-display text-3xl leading-none text-primary">+2.500</p>
+            <p className="mt-1 text-sm font-semibold leading-5 text-foreground">
+              sorrisos transformados
+            </p>
           </MotionDiv> */}
-          {/* <div className="absolute inset-x-4 bottom-0 top-0 rounded-[999px] bg-[#E9DCCC]" /> */}
-          <Image
-            alt="Dentista realizando atendimento humanizado em paciente"
-            className="relative z-1 ml-auto h-auto w-[108%] max-w-none object-cover object-center md:w-[112%] lg:w-[122%]"
-            height={980}
-            priority
-            src="/images/hero2.png"
-            width={1250}
-          />
+
+          <Parallax offset={22}>
+            <MotionDiv
+              initial={{ opacity: 0, y: 28, scale: 0.985 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.9, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <HeroMasonry />
+            </MotionDiv>
+          </Parallax>
         </div>
       </div>
     </section>
