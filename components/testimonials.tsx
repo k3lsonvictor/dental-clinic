@@ -73,14 +73,14 @@ export function Testimonials() {
         </div>
 
         <FadeUp className="mt-12">
-          <div className="overflow-hidden" ref={emblaRef}>
+          <div className="overflow-hidden pt-7" ref={emblaRef}>
             <div className="-ml-5 flex">
               {testimonials.map((item) => (
                 <article
                   className="min-w-0 flex-[0_0_100%] pl-5 sm:flex-[0_0_50%] lg:flex-[0_0_33.333%]"
                   key={item.name}
                 >
-                  <div className="relative h-full rounded-lg border border-border bg-[#F9F6F2] px-8 pb-8 pt-14 shadow-[0_14px_38px_rgba(29,29,29,0.05)]">
+                  <div className="relative flex h-full min-h-[260px] flex-col rounded-lg border border-border bg-[#F9F6F2] px-8 pb-8 pt-14 shadow-[0_14px_38px_rgba(29,29,29,0.05)]">
                     <Image
                       alt={`Foto de ${item.name}`}
                       className="absolute -top-7 left-8 size-16 rounded-full border-4 border-white object-cover"
@@ -92,7 +92,7 @@ export function Testimonials() {
                     <p className="min-h-24 font-display text-xl leading-7 text-[#383838]">
                       {item.text}
                     </p>
-                    <div className="mt-7 flex items-center justify-between gap-4">
+                    <div className="mt-auto flex items-center justify-between gap-4 pt-7">
                       <strong>{item.name}</strong>
                       <span
                         aria-label="Avaliação 5 de 5 estrelas"
