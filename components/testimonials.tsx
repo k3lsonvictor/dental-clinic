@@ -4,7 +4,7 @@ import Image from "next/image";
 import useEmblaCarousel from "embla-carousel-react";
 import { ChevronLeft, ChevronRight, Star } from "lucide-react";
 import { useCallback } from "react";
-import { FadeUp } from "@/components/motion";
+import { FadeUp, MotionDiv } from "@/components/motion";
 
 const testimonials = [
   {
@@ -43,7 +43,7 @@ export function Testimonials() {
   const scrollNext = useCallback(() => emblaApi?.scrollNext(), [emblaApi]);
 
   return (
-    <section className="bg-white py-20 md:py-24" id="depoimentos">
+    <section className="premium-bg relative overflow-hidden bg-white py-20 md:py-24" id="depoimentos">
       <div className="section-shell">
         <div className="flex items-end justify-between gap-6">
           <FadeUp>
@@ -75,12 +75,22 @@ export function Testimonials() {
         <FadeUp className="mt-12">
           <div className="overflow-hidden pt-7" ref={emblaRef}>
             <div className="-ml-5 flex">
-              {testimonials.map((item) => (
+              {testimonials.map((item, index) => (
                 <article
                   className="min-w-0 flex-[0_0_100%] pl-5 sm:flex-[0_0_50%] lg:flex-[0_0_33.333%]"
                   key={item.name}
                 >
-                  <div className="relative flex h-full min-h-[260px] flex-col rounded-lg border border-border bg-[#F9F6F2] px-8 pb-8 pt-14 shadow-[0_14px_38px_rgba(29,29,29,0.05)]">
+                  <MotionDiv
+                    className="relative flex h-full min-h-[260px] flex-col rounded-lg border border-border bg-[#F9F6F2] px-8 pb-8 pt-14 shadow-[0_14px_38px_rgba(29,29,29,0.05)]"
+                    initial={{ opacity: 0, y: 24 }}
+                    transition={{
+                      duration: 0.62,
+                      delay: index * 0.08,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    viewport={{ once: true, margin: "-80px" }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                  >
                     <Image
                       alt={`Foto de ${item.name}`}
                       className="absolute -top-7 left-8 size-16 rounded-full border-4 border-white object-cover"
@@ -108,7 +118,7 @@ export function Testimonials() {
                         ))}
                       </span>
                     </div>
-                  </div>
+                  </MotionDiv>
                 </article>
               ))}
             </div>

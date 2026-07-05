@@ -4,7 +4,7 @@
   --background: #f6f3ef;
   --foreground: #1d1d1d;
   --surface: #ffffff;
-  --primary: #c98b49;
+  --primary: #C78645;
   --primary-dark: #a66c34;
   --secondary: #666666;
   --border: #e7e1da;
@@ -42,6 +42,17 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.18;
+  background-image: radial-gradient(rgba(29, 29, 29, 0.12) 0.65px, transparent 0.65px);
+  background-size: 4px 4px;
+}
+
 body::selection {
   background: rgba(201, 139, 73, 0.24);
 }
@@ -73,4 +84,46 @@ img {
 
 .font-display {
   font-family: var(--font-inria-serif), Georgia, serif;
+}
+
+.premium-bg {
+  isolation: isolate;
+}
+
+.premium-bg > :not(.organic-lines) {
+  position: relative;
+  z-index: 1;
+}
+
+.premium-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 12% 18%, rgba(201, 139, 73, 0.13), transparent 34%),
+    radial-gradient(ellipse at 88% 8%, rgba(166, 108, 52, 0.1), transparent 28%),
+    radial-gradient(ellipse at 64% 86%, rgba(226, 204, 181, 0.26), transparent 36%);
+}
+
+.premium-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.13;
+  background-image: radial-gradient(rgba(80, 64, 46, 0.26) 0.7px, transparent 0.7px);
+  background-size: 5px 5px;
+  mix-blend-mode: multiply;
+}
+
+.organic-lines {
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(120% 85% at 50% 0%, transparent 61%, rgba(201, 139, 73, 0.22) 61.4%, transparent 62%),
+    radial-gradient(100% 70% at 18% 22%, transparent 67%, rgba(166, 108, 52, 0.16) 67.4%, transparent 68%),
+    radial-gradient(100% 80% at 82% 36%, transparent 70%, rgba(201, 139, 73, 0.13) 70.35%, transparent 70.9%);
 }
