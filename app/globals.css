@@ -67,7 +67,7 @@ img {
 }
 
 .section-shell {
-  width: min(1120px, calc(100% - 32px));
+  width: min(1600px, calc(100% - 32px));
   margin-inline: auto;
 }
 

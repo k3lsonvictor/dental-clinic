@@ -23,7 +23,7 @@ export function Cta() {
                   o sorriso dos seus sonhos.
                 </p>
               </div>
-              <Button asChild size="lg">
+              <Button asChild size="lg" variant="schedule">
                 <a
                   aria-label="Agendar consulta pelo WhatsApp"
                   href="https://wa.me/5585999999999?text=Ol%C3%A1%2C%20quero%20agendar%20uma%20avalia%C3%A7%C3%A3o."

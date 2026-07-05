@@ -66,7 +66,7 @@ export function Header() {
         </nav>
 
         <div className="hidden lg:block">
-          <Button asChild>
+          <Button asChild variant="schedule">
             <a href="#contato">Agendar Consulta</a>
           </Button>
         </div>
@@ -95,7 +95,7 @@ export function Header() {
                 {item.label}
               </a>
             ))}
-            <Button asChild className="mt-2">
+            <Button asChild className="mt-2" variant="schedule">
               <a href="#contato" onClick={() => setOpen(false)}>
                 Agendar Consulta
               </a>

@@ -10,6 +10,8 @@ const buttonVariants = cva(
       variant: {
         default:
           "bg-primary text-white shadow-[0_12px_30px_rgba(201,139,73,0.22)] hover:bg-[#A66C34]",
+        schedule:
+          "bg-primary text-white shadow-[0_12px_30px_rgba(201,139,73,0.22)] hover:bg-[#A66C34] hover:text-white!",
         outline:
           "border border-primary bg-transparent text-primary hover:bg-primary hover:text-white",
         ghost: "text-foreground hover:bg-muted",
@@ -29,7 +31,7 @@ const buttonVariants = cva(
 
 export interface ButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement>,
-    VariantProps<typeof buttonVariants> {
+  VariantProps<typeof buttonVariants> {
   asChild?: boolean;
 }
 
